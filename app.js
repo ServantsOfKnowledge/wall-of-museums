@@ -7,7 +7,8 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const col = k => `var(--${KINDS[k] ? k : 'museum'})`;
 const px = lon => (lon + 180) / 360 * GEO.W, py = lat => (GEO.N - Math.max(GEO.S, Math.min(GEO.N, lat))) / (GEO.N - GEO.S) * GEO.H;
-const state = { kind: '', q: '', view: 'wall' };
+const state = { kind: '', q: '', view: 'wall', country: '', st: '', city: '', near: null };
+let WV = [], WC = -1, WS = -1, refit = false;
 let A = [], DAYS = [], WORLD = [], byId = {}, LOGOS = {}, DECK = [];
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const shuffle = l => { for (let i = l.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [l[i], l[j]] = [l[j], l[i]]; } return l; };
@@ -15,7 +16,15 @@ const shuffle = l => { for (let i = l.length - 1; i > 0; i--) { const j = Math.r
 let PASS; try { PASS = new Set(JSON.parse(localStorage.getItem('wom-passport') || '[]')); } catch { PASS = new Set(); }
 const savePass = () => { try { localStorage.setItem('wom-passport', JSON.stringify([...PASS])); } catch {} $('pcount').textContent = [...PASS].filter(id => byId[id]).length; };
 
-const matches = a => (!state.kind || a.kind === state.kind || a.own === state.kind) && (!state.q || [a.name, a.city, a.country, a.about, ...a.events.map(e => e.t)].join(' ').toLowerCase().includes(state.q));
+// Place filters: wall entries carry city and state; world rows carry them in the columns named in world.fields.
+const ALIAS = { "People's Republic of China": 'China', 'Czech Republic': 'Czechia' };
+const ctry = c => ALIAS[c] || c || '';
+const cityOf = a => (a.city || '').replace(/ \(.*\)$/, '');
+const placeOn = () => !!(state.country || state.near);
+const placeOk = (country, st, city, lat, lon) => (!state.country || ctry(country) === state.country) && (!state.st || st === state.st) && (!state.city || city === state.city) && (!state.near || (lat != null && km(state.near.lat, state.near.lon, lat, lon) <= state.near.r));
+const dist = (lat, lon) => state.near && lat != null ? km(state.near.lat, state.near.lon, lat, lon) : null;
+const kmTag = (lat, lon) => { const d = dist(lat, lon); return d == null ? '' : ` · ${d < 10 ? d.toFixed(1) : Math.round(d)} km`; };
+const matches = a => placeOk(a.country, a.state, cityOf(a), a.approx ? null : a.lat, a.lon) && (!state.kind || a.kind === state.kind || a.own === state.kind) && (!state.q || [a.name, a.city, a.country, a.about, ...a.events.map(e => e.t)].join(' ').toLowerCase().includes(state.q));
 const shown = () => A.filter(matches);
 const nextMonth = a => { const now = new Date().getMonth() + 1, ms = a.events.map(e => e.m).filter(Boolean); return ms.length ? ms.sort((x, y) => ((x - now + 12) % 12) - ((y - now + 12) % 12))[0] : null; };
 const place = a => a.city === a.country ? esc(a.country) : `${esc(a.city)}, ${esc(a.country)}`;
@@ -33,15 +42,15 @@ function chips() {
 function wall() {
   const list = shown(), regions = [...new Set(A.map(a => a.region))];
   const events = list.reduce((n, a) => n + a.events.length, 0);
-  $('kpis').innerHTML = `<a class="kpi" href="#map"><b>${WORLD.length ? WORLD.length.toLocaleString() : '—'}</b><span>${WORLD.length ? 'museums on the world map ›' : 'world map layer: refreshed weekly'}</span></a>` + [[list.length, 'museums on the wall'], [new Set(list.map(a => a.country)).size, 'countries'], [events, 'events and ways to visit']]
+  $('kpis').innerHTML = `<a class="kpi" href="#map"><b>${WORLD.length ? WV.length.toLocaleString() : '—'}</b><span>${WORLD.length ? 'museums on the world map ›' : 'world map layer: refreshed weekly'}</span></a>` + [[list.length, 'museums on the wall'], [new Set(list.map(a => a.country)).size, 'countries'], [events, 'events and ways to visit']]
     .map(([b, s]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
   const box = a => { const m = nextMonth(a);
-    return `<button type="button" class="box" data-id="${esc(a.id)}"><span class="lbl">${logo(a, 'lg')}<span class="nm">${esc(a.name)}</span><span class="pl">${place(a)}${a.founded ? ' · since ' + esc(a.founded) : ''}</span></span><span class="ft">${kindTag(a.kind)}<span class="nx">${m ? esc(MONTHS[m - 1].slice(0, 3)) : esc(a.events.length + ' way' + (a.events.length > 1 ? 's' : '') + ' in')}</span></span><span class="back" aria-hidden="true">${a.founded ? `<b>since ${esc(a.founded)}</b>` : ''}<span>${esc(a.treasure || a.about)}</span></span></button>`; };
-  const home = !state.kind && !state.q; // home view (no filter, no search) leads with today and the treasures
-  $('boxes').innerHTML = (home ? today() + deck() : '') + (list.length ? regions.map(r => {
+    return `<button type="button" class="box" data-id="${esc(a.id)}"><span class="lbl">${logo(a, 'lg')}<span class="nm">${esc(a.name)}</span><span class="pl">${place(a)}${kmTag(a.approx ? null : a.lat, a.lon)}${a.founded ? ' · since ' + esc(a.founded) : ''}</span></span><span class="ft">${kindTag(a.kind)}<span class="nx">${m ? esc(MONTHS[m - 1].slice(0, 3)) : esc(a.events.length + ' way' + (a.events.length > 1 ? 's' : '') + ' in')}</span></span><span class="back" aria-hidden="true">${a.founded ? `<b>since ${esc(a.founded)}</b>` : ''}<span>${esc(a.treasure || a.about)}</span></span></button>`; };
+  const home = !state.kind && !state.q && !placeOn(); // home view (no filter, no search) leads with today and the treasures
+  $('boxes').innerHTML = (home ? today() + deck() : '') + (list.length ? state.near ? `<h2 class="region">Nearest first <small>${list.length}</small></h2><div class="shelf">${[...list].sort((x, y) => dist(x.lat, x.lon) - dist(y.lat, y.lon)).map(box).join('')}</div>` : regions.map(r => {
     const rs = list.filter(a => a.region === r).sort((x, y) => x.country.localeCompare(y.country) || x.name.localeCompare(y.name));
     return rs.length ? `<h2 class="region">${esc(r)} <small>${rs.length}</small></h2><div class="shelf">${rs.map(box).join('')}</div>` : '';
-  }).join('') : '<p class="empty">No museum matches. Clear the search or pick All.</p>');
+  }).join('') : (placeOn() ? '<p class="empty">No museum on the wall here yet.</p>' : '<p class="empty">No museum matches. Clear the search or pick All.</p>')) + wlist();
 }
 
 function today() {
@@ -112,7 +121,7 @@ function buildMap() {
   dotLayer = node('g', {});
   me = node('circle', { class: 'me', r: 2.5, 'vector-effect': 'non-scaling-stroke' }); me.style.display = 'none';
   svg.append(g, worldPath, dotLayer, me);
-  if (WORLD.length) worldPath.setAttribute('d', WORLD.map(w => `M${px(w[2]).toFixed(1)} ${py(w[1]).toFixed(1)}h0`).join(''));
+  worldD(); showMe();
   setVB();
 }
 function dots() {
@@ -134,9 +143,9 @@ function afterMove() {
   worldPath.style.display = $('world-toggle').checked ? '' : 'none';
   const inside = (lat, lon) => { const x = px(lon), y = py(lat); return x >= vb.x && x <= vb.x + vb.w && y >= vb.y && y <= vb.y + vb.h; };
   const here = shown().filter(a => a.lat != null && inside(a.lat, a.lon)).sort((x, y) => x.name.localeCompare(y.name));
-  const w = $('world-toggle').checked ? WORLD.filter(p => inside(p[1], p[2])).length : 0;
+  const wl = $('world-toggle').checked ? WV.filter(p => inside(p[1], p[2])) : [], w = wl.length;
   $('inview-title').textContent = `In view: ${here.length} on the wall${w ? `, ${w.toLocaleString()} on Wikidata` : ''}`;
-  $('inview').innerHTML = here.slice(0, 80).map(a => `<li><button type="button" data-id="${esc(a.id)}"><i class="dot" style="background:${col(a.kind)}"></i>${esc(a.name)}<span>${esc(a.city)}</span></button></li>`).join('') || '<li class="empty">Zoom out or move the map.</li>';
+  $('inview').innerHTML = here.slice(0, 80).map(a => `<li><button type="button" data-id="${esc(a.id)}"><i class="dot" style="background:${col(a.kind)}"></i>${esc(a.name)}<span>${esc(a.city)}</span></button></li>`).join('') + (w <= 3000 ? wl.sort((x, y) => x[0].localeCompare(y[0])).slice(0, Math.max(0, 80 - here.length)).map(p => `<li><button type="button" data-w="${esc(p[4])}"><i class="dot wdot"></i>${esc(p[0])}<span>${esc(p[WC] || p[WS] || p[3] || '')}</span></button></li>`).join('') : '') || '<li class="empty">Zoom out or move the map.</li>';
 }
 const toSvg = (cx, cy) => { const m = svg.getScreenCTM().inverse(); return { x: m.a * cx + m.c * cy + m.e, y: m.b * cx + m.d * cy + m.f }; };
 function zoomAt(f, cx, cy) {
@@ -160,22 +169,67 @@ $('surprise').onclick = () => {
 };
 $('passport').onclick = passport;
 const km = (la1, lo1, la2, lo2) => { const r = Math.PI / 180, h = Math.sin((la2 - la1) * r / 2) ** 2 + Math.cos(la1 * r) * Math.cos(la2 * r) * Math.sin((lo2 - lo1) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
-$('near').onclick = () => {
-  const say = h => { $('pop').innerHTML = h; $('pop').hidden = false; };
+const wpop = w => { $('pop').innerHTML = `<b>${esc(w[0])}</b><br>${esc([w[WC], w[WS], w[3]].filter(Boolean).join(', '))} · ${esc(KINDS[w[5]] || 'Museum')} · from Wikidata<br><a href="https://www.wikidata.org/wiki/${esc(w[4])}">Open on Wikidata ›</a>`; $('pop').hidden = false; };
+const say = h => { $('place-note').innerHTML = h; };
+function showMe() { if (!built) return; const p = state.near; me.style.display = p ? '' : 'none'; if (p) { me.setAttribute('cx', px(p.lon)); me.setAttribute('cy', py(p.lat)); } }
+function nearMe() {
+  const btns = document.querySelectorAll('.near');
   if (!navigator.geolocation) return say('This browser cannot share your location.');
-  $('near').disabled = true; say('Finding you…');
+  for (const b of btns) b.disabled = true; say('Finding you…');
   navigator.geolocation.getCurrentPosition(p => {
-    $('near').disabled = false;
-    const { latitude: lat, longitude: lon } = p.coords;
-    const near = A.filter(a => a.lat != null && !a.approx).map(a => [a, km(lat, lon, a.lat, a.lon)]).filter(x => x[1] < 100).sort((x, y) => x[1] - y[1]);
-    const w = WORLD.filter(x => km(lat, lon, x[1], x[2]) < 100).length;
-    me.setAttribute('cx', px(lon)); me.setAttribute('cy', py(lat)); me.style.display = '';
-    fly(px(lon), py(lat), GEO.W / 30);
-    say(near.length ? `<b>${near.length} museum${near.length > 1 ? 's' : ''} on the wall within 100 km${w ? `, and ${w.toLocaleString()} on Wikidata` : ''}</b>${near.slice(0, 5).map(([a, d]) => `<br><button type="button" class="lnk" data-id="${esc(a.id)}">${esc(a.name)}</button> · ${Math.round(d)} km`).join('')}`
-      : `<b>No museum on the wall within 100 km yet${w ? `, but ${w.toLocaleString()} on Wikidata` : ''}.</b><br>Know one? Add it on Wikidata or GitHub.`);
+    for (const b of btns) b.disabled = false; say('');
+    state.near = { lat: p.coords.latitude, lon: p.coords.longitude, r: state.near?.r || 25 }; state.country = state.st = state.city = '';
+    placed();
+    const near = shown().filter(a => a.lat != null && !a.approx).sort((x, y) => dist(x.lat, x.lon) - dist(y.lat, y.lon)), wn = [...WV].sort((x, y) => dist(x[1], x[2]) - dist(y[1], y[2]));
+    if (state.view === 'map') {
+      $('pop').innerHTML = `<b>${near.length ? `${near.length} ${near.length === 1 ? 'museum' : 'museums'} on the wall within ${state.near.r} km` : `No museum on the wall within ${state.near.r} km yet`}${wn.length ? `, ${wn.length.toLocaleString()} on Wikidata` : ''}</b>` +
+        near.slice(0, 5).map(a => `<br><button type="button" class="lnk" data-id="${esc(a.id)}">${esc(a.name)}</button>${kmTag(a.lat, a.lon)}`).join('') +
+        wn.slice(0, near.length ? 3 : 6).map(w => `<br><button type="button" class="lnk" data-w="${esc(w[4])}">${esc(w[0])}</button>${kmTag(w[1], w[2])}`).join('');
+      $('pop').hidden = false;
+    }
     if (near.length) confetti();
-  }, () => { $('near').disabled = false; say('Location was not shared, so the map cannot find you.'); }, { timeout: 15000, maximumAge: 600000 });
-};
+  }, () => { for (const b of btns) b.disabled = false; say('Location was not shared, so places near you cannot be found.'); }, { timeout: 15000, maximumAge: 600000 });
+}
+$('near').onclick = nearMe; $('near-me').onclick = nearMe;
+function worldD() { if (built) worldPath.setAttribute('d', WV.map(w => `M${px(w[2]).toFixed(1)} ${py(w[1]).toFixed(1)}h0`).join('')); }
+function wlist() {
+  if (!placeOn() || !WV.length) return '';
+  const l = state.near ? [...WV].sort((x, y) => dist(x[1], x[2]) - dist(y[1], y[2])) : [...WV].sort((x, y) => x[0].localeCompare(y[0]));
+  return `<section class="wd"><h2 class="region">On Wikidata <small>${WV.length.toLocaleString()}</small></h2><ol class="wlist">${l.slice(0, 300).map(w => `<li><a href="https://www.wikidata.org/wiki/${esc(w[4])}" target="_blank" rel="noopener">${esc(w[0])}</a> <span>${esc([w[WC], w[WS]].filter(Boolean).join(', '))}${kmTag(w[1], w[2])}</span></li>`).join('')}</ol>${WV.length > 300 ? '<p class="sub">The first 300. Pick a state or a city, or open the <a href="#map">map</a>, to see the rest.</p>' : ''}</section>`;
+}
+function places() {
+  const all = [...A.map(a => [ctry(a.country), a.state || '', cityOf(a)]), ...WORLD.map(w => [ctry(w[3]), w[WS] || '', w[WC] || ''])];
+  const opts = (id, list, val, any) => { const c = {}; for (const x of list) if (x) c[x] = (c[x] || 0) + 1;
+    $(id).innerHTML = `<option value="">${any}</option>` + Object.keys(c).sort((x, y) => x.localeCompare(y)).map(k => `<option value="${esc(k)}"${k === val ? ' selected' : ''}>${esc(k)} · ${c[k].toLocaleString()}</option>`).join(''); };
+  const inC = state.country ? all.filter(p => p[0] === state.country) : [];
+  opts('f-country', all.map(p => p[0]), state.country, 'All countries');
+  opts('f-state', inC.map(p => p[1]), state.st, 'All states');
+  opts('f-city', inC.filter(p => !state.st || p[1] === state.st).map(p => p[2]), state.city, 'All cities');
+  $('f-state').disabled = $('f-city').disabled = !state.country;
+  $('f-radius').hidden = !state.near; $('f-radius').value = state.near?.r || 25; $('f-clear').hidden = !placeOn();
+}
+function placed() {
+  WV = placeOn() ? WORLD.filter(w => placeOk(w[3], w[WS], w[WC], w[1], w[2])) : WORLD;
+  places(); render(); worldD(); showMe();
+  if (state.view === 'map') fitPlace(); else refit = placeOn();
+}
+function fitPlace() {
+  if (!built || !placeOn()) return;
+  if (state.near) return fly(px(state.near.lon), py(state.near.lat), Math.max(GEO.W / 40, 3 * state.near.r / 111 * GEO.W / 360));
+  const pts = [...shown().filter(a => a.lat != null && !a.approx).map(a => [a.lat, a.lon]), ...WV.map(w => [w[1], w[2]])];
+  if (!pts.length) return;
+  // Trim the outermost 2% so one overseas territory does not zoom the map out to the whole world.
+  const q = (l, f) => l.sort((x, y) => x - y)[Math.floor(f * (l.length - 1))], xs = pts.map(p => px(p[1])), ys = pts.map(p => py(p[0]));
+  const x0 = q(xs, .02), x1 = q(xs, .98), y0 = q(ys, .02), y1 = q(ys, .98);
+  fly((x0 + x1) / 2, (y0 + y1) / 2, Math.max(GEO.W / 40, (x1 - x0) * 1.4, (y1 - y0) * 1.4 * GEO.W / GEO.H));
+}
+$('places').addEventListener('change', e => {
+  const id = e.target.id, v = e.target.value;
+  if (id === 'f-radius') state.near.r = +v;
+  else { state.near = null; if (id === 'f-country') { state.country = v; state.st = state.city = ''; } if (id === 'f-state') { state.st = v; state.city = ''; } if (id === 'f-city') state.city = v; }
+  placed();
+});
+$('f-clear').onclick = () => { state.country = state.st = state.city = ''; state.near = null; say(''); $('pop').hidden = true; placed(); };
 const ptrs = new Map(); let moved = 0, pinch = 0;
 svg.addEventListener('wheel', e => { e.preventDefault(); zoomAt(Math.pow(1.0018, -e.deltaY), e.clientX, e.clientY); }, { passive: false });
 svg.addEventListener('pointerdown', e => { svg.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; pinch = 0; svg.classList.add('drag'); });
@@ -197,9 +251,9 @@ svg.addEventListener('pointerup', e => {
   if (!$('world-toggle').checked || !WORLD.length) return ($('pop').hidden = true);
   const p = toSvg(e.clientX, e.clientY), tol = 12 / (svg.getScreenCTM()?.a || 1);
   let best = null, bd = tol * tol;
-  for (const w of WORLD) { const dx = px(w[2]) - p.x, dy = py(w[1]) - p.y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = w; } }
+  for (const w of WV) { const dx = px(w[2]) - p.x, dy = py(w[1]) - p.y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = w; } }
   $('pop').hidden = !best;
-  if (best) $('pop').innerHTML = `<b>${esc(best[0])}</b><br>${esc(best[3] || '')} · ${esc(KINDS[best[5]] || 'Museum')} · from Wikidata<br><a href="https://www.wikidata.org/wiki/${esc(best[4])}">Open on Wikidata ›</a>`;
+  if (best) wpop(best);
 });
 svg.addEventListener('pointercancel', up);
 svg.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset?.id) detail(e.target.dataset.id); });
@@ -214,12 +268,14 @@ function route() {
   state.view = ['wall', 'map', 'events', 'about'].includes(h) ? h : state.view;
   for (const v of ['wall', 'map', 'events', 'about']) $(v).hidden = v !== state.view;
   for (const a of document.querySelectorAll('.tabs a')) a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + state.view);
-  $('kinds').hidden = state.view === 'about';
+  $('kinds').hidden = $('places').hidden = state.view === 'about';
   if (state.view === 'map' && !built) { buildMap(); dots(); }
   if (state.view === 'map') afterMove();
+  if (state.view === 'map' && refit) { refit = false; fitPlace(); }
   if (open) detail(open); else if ($('detail').open) $('detail').close();
 }
 document.addEventListener('click', e => {
+  const wb = e.target.closest('button[data-w]'); if (wb) { const w = WV.find(x => x[4] === wb.dataset.w); if (w) { toMap(); fly(px(w[2]), py(w[1]), GEO.W / 40); wpop(w); } return; }
   if (e.target.closest('#shuffle')) { shuffle(DECK); wall(); return; }
   const k = e.target.closest('.fchip'); if (k) { state.kind = k.dataset.k; render(); return; }
   const f = e.target.closest('[data-focus]'); if (f) { $('detail').close(); const a = byId[f.dataset.focus]; setTimeout(() => { if (!built) { buildMap(); dots(); } focus(a); }, 0); return; }
@@ -232,13 +288,13 @@ document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.targ
 
 Promise.all([fetch('data/museums.json').then(r => r.json()), fetch('data/world-museums.json').then(r => r.ok ? r.json() : { museums: [] }).catch(() => ({ museums: [] })), fetch('data/logos.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))]).then(([wallData, world, logos]) => {
   LOGOS = logos;
-  A = wallData.museums.map(a => ({ ...a, events: a.events || [] })); DAYS = wallData.days || []; WORLD = world.museums || [];
+  A = wallData.museums.map(a => ({ ...a, events: a.events || [] })); DAYS = wallData.days || []; WORLD = world.museums || []; WV = WORLD; WC = (world.fields || []).indexOf('city'); WS = (world.fields || []).indexOf('state');
   byId = Object.fromEntries(A.map(a => [a.id, a])); DECK = shuffle(A.filter(a => a.treasure)); savePass();
   $('n-wall').textContent = A.length; $('n-countries').textContent = new Set(A.map(a => a.country)).size;
   $('n-world').textContent = WORLD.length ? `${WORLD.length.toLocaleString()} as of ${world.retrieved}` : 'filled in by the weekly refresh';
   $('world-toggle').parentElement.hidden = !WORLD.length;
   $('map-note').textContent = `Coloured dots are the ${A.filter(a => a.lat != null).length} museums on the wall. ${WORLD.length ? `Grey dots are the ${WORLD.length.toLocaleString()} museums on Wikidata with a location.` : 'A grey layer with every museum on Wikidata appears after the weekly refresh.'} Scroll or pinch to zoom, drag to move, tap a dot to open it.`;
-  $('loading').hidden = true; render(); route();
+  $('loading').hidden = true; places(); render(); route();
 }).catch(() => { $('loading').textContent = 'Could not load the museums. Check your connection and reload.'; });
 
 const swap = document.querySelector('.swap');

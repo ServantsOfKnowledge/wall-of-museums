@@ -185,3 +185,14 @@ dialog .treasure b { display: block; font-size: 11px; letter-spacing: .06em; tex
 @keyframes fall { to { transform: translate(var(--x), 105vh) rotate(var(--r)); opacity: .7; } }
 @media (max-width: 760px) { .tabx { position: sticky; right: 0; background: var(--bg); } #surprise span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .map .c, .map .me, dialog .stamp.new, .card { animation: none; transition: none; } .box .back { transition: none; } }
+
+/* Find by place: country, state, city, near me */
+.places { display: flex; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; padding-bottom: 6px; }
+.places select { flex: 0 0 auto; height: 34px; max-width: 44vw; border: 1px solid var(--line); border-radius: 999px; padding: 0 10px; background: var(--bg); color: var(--fg); font: 600 13px var(--body); }
+.places select:disabled { opacity: .5; }
+.places .note { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.wd { margin-top: 12px; }
+.wlist { list-style: none; margin: 0; padding: 0; columns: 18em; column-gap: 20px; font-size: 13.5px; }
+.wlist li { break-inside: avoid; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.wlist span { color: var(--muted); font-size: 12px; }
+.wdot { background: var(--muted); }
