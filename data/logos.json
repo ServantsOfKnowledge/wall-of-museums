@@ -1,1 +1,194 @@
-{}
+{
+"annefrank": {
+"from": "https://www.annefrank.org/static/ico/apple-touch-icon.png",
+"src": "assets/logos/annefrank.png"
+},
+"apartheid": {
+"from": "https://www.apartheidmuseum.org/favicons/apple-touch-icon.png",
+"src": "assets/logos/apartheid.png"
+},
+"australianmuseum": {
+"from": "https://media.australian.museum/static/images/icon.d228cf4d0b5b.png",
+"src": "assets/logos/australianmuseum.png"
+},
+"cern": {
+"from": "https://visit.cern/wp-content/themes/cern/public/images/LogoOutlinel-Blue.jpg",
+"src": "assets/logos/cern.jpg"
+},
+"cmhr": {
+"from": "https://humanrights.ca/themes/custom/cmhr/favicons/icon-192x192.png",
+"src": "assets/logos/cmhr.png"
+},
+"csmvs": {
+"from": "https://www.csmvs.in/Images/favicon.jpg",
+"src": "assets/logos/csmvs.jpg"
+},
+"d6": {
+"from": "https://www.districtsix.co.za/wp-content/uploads/2018/11/cropped-favicon-district-six-museum-180x180.png",
+"src": "assets/logos/d6.png"
+},
+"dakshinachitra": {
+"from": "https://dakshinachitra.net/favicon.ico?favicon.0_mjqrb0jo0bx.ico",
+"src": "assets/logos/dakshinachitra.ico"
+},
+"deutsches": {
+"from": "https://www.deutsches-museum.de/_assets/909240caffe3cf31712d917b62241ed3/Frontend/Build/assets/icons/favicons/favicon.png",
+"src": "assets/logos/deutsches.png"
+},
+"frida": {
+"from": "https://www.museofridakahlo.org.mx/wp/wp-content/uploads/2025/10/cropped-LogoMFK-01-180x180.png",
+"src": "assets/logos/frida.png"
+},
+"gem": {
+"from": "https://tickets.gem.eg/assets/img/GEM-Logo-Navbar2.webp",
+"src": "assets/logos/gem.webp"
+},
+"guggenheim-bilbao": {
+"from": "https://www.guggenheim-bilbao.eus/images/favicon/apple-touch-icon.png",
+"src": "assets/logos/guggenheim-bilbao.png"
+},
+"hiroshima": {
+"from": "https://hpmmuseum.jp/common/images/apple-touch-icon/apple-touch-icon-180x180.png",
+"src": "assets/logos/hiroshima.png"
+},
+"inhotim": {
+"from": "https://www.inhotim.org.br/wp-content/uploads/2021/03/cropped-favicon-sitev4-1-1-180x180.png",
+"src": "assets/logos/inhotim.png"
+},
+"kgm": {
+"from": "https://kgm.rw/wp-content/uploads/2023/06/cropped-kgm-logo-transp-180x180.png",
+"src": "assets/logos/kgm.png"
+},
+"larco": {
+"from": "https://www.museolarco.org/wp-content/themes/mltheme/favicon.gif",
+"src": "assets/logos/larco.gif"
+},
+"leeum": {
+"from": "https://www.leeumhoam.org/img/leeumhoam-favicon-d08036ba2a15565751262427fb9d85a3.svg",
+"src": "assets/logos/leeum.svg"
+},
+"louvre": {
+"from": "https://www.louvre.fr/assets/favicon/apple-touch-icon-180x180.png",
+"src": "assets/logos/louvre.png"
+},
+"map": {
+"from": "https://map-india.org/wp-content/uploads/2023/01/favicon-new.png",
+"src": "assets/logos/map.png"
+},
+"masp": {
+"from": "https://cdn.prod.website-files.com/67338a991d8aa120d15ef8c5/673b7a16f4d7a2c8e0919a77_MASP_256.png",
+"src": "assets/logos/masp.png"
+},
+"mia": {
+"from": "https://static.qm.org.qa/static/images/favicons/favicon_mia.png",
+"src": "assets/logos/mia.png"
+},
+"mmdh": {
+"from": "https://mmdh.cl/img/icons/favicon-128x128.png",
+"src": "assets/logos/mmdh.png"
+},
+"mni": {
+"from": "https://www.museumnasional.or.id/wp-content/uploads/2025/01/cropped-logo-black-180x180.png",
+"src": "assets/logos/mni.png"
+},
+"mona": {
+"from": "https://mona.net.au/apple-icon.png?170984e6eb9136bc",
+"src": "assets/logos/mona.png"
+},
+"mplus": {
+"from": "https://www.mplus.org.hk/apple-touch-icon-152x152.png",
+"src": "assets/logos/mplus.png"
+},
+"munch": {
+"from": "https://www.munch.no/dist/assets/images/apple-touch-icon.png",
+"src": "assets/logos/munch.png"
+},
+"museumsinsel": {
+"from": "https://www.smb.museum/_assets/039206741bf4587f2033bb29864a8b5a/img/favicon.ico",
+"src": "assets/logos/museumsinsel.ico"
+},
+"nairobi": {
+"from": "https://museums.or.ke/wp-content/uploads/2023/12/cropped-cropped-museumslogo-180x180.png",
+"src": "assets/logos/nairobi.png"
+},
+"nasm": {
+"from": "https://airandspace.si.edu/themes/nasm_theme/apple-touch-icon.png",
+"src": "assets/logos/nasm.png"
+},
+"ngs": {
+"from": "https://www.nationalgallery.sg/content/dam/nationalgallerysg/site-images/favicon.ico",
+"src": "assets/logos/ngs.ico"
+},
+"ngv": {
+"from": "https://www.ngv.vic.gov.au/wp-content/themes/NGV/favicons/apple-touch-icon.png",
+"src": "assets/logos/ngv.png"
+},
+"nhm": {
+"from": "https://www.nhm.ac.uk/favicon.ico",
+"src": "assets/logos/nhm.ico"
+},
+"nmk": {
+"from": "https://www.museum.go.kr/resource/templete/manpa/favicon.png",
+"src": "assets/logos/nmk.png"
+},
+"nmp": {
+"from": "https://weblinks.nationalmuseum.gov.ph/wp-content/uploads/2023/11/07114450/nationalmuseum-favicon.png",
+"src": "assets/logos/nmp.png"
+},
+"oro": {
+"from": "https://www.banrepcultural.org/assets/images/apple-touch-icon.png",
+"src": "assets/logos/oro.png"
+},
+"partition": {
+"from": "https://www.partitionmuseum.org/wp-content/uploads/2019/09/cropped-PM-icon_512x512-1-180x180.jpg",
+"src": "assets/logos/partition.jpg"
+},
+"rijks": {
+"from": "https://www.rijksmuseum.nl/apple-touch-icon-precomposed-180x180.png",
+"src": "assets/logos/rijks.png"
+},
+"rom": {
+"from": "https://www.rom.on.ca/themes/custom/rom/favicons/apple-touch-icon.png",
+"src": "assets/logos/rom.png"
+},
+"sabarmati": {
+"from": "https://gandhiashramsabarmati.org/templates/gandhiashram/favicon.ico",
+"src": "assets/logos/sabarmati.ico"
+},
+"salarjung": {
+"from": "https://salarjungmuseum.in/wp-content/uploads/2026/05/cropped-sitelogo-180x180.png",
+"src": "assets/logos/salarjung.png"
+},
+"tate": {
+"from": "https://www.tate.org.uk/favicon.ico",
+"src": "assets/logos/tate.ico"
+},
+"tepapa": {
+"from": "https://www.tepapa.govt.nz/apple-touch-icon.png",
+"src": "assets/logos/tepapa.png"
+},
+"tnm": {
+"from": "https://www.tnm.jp/themes/tnm2022/image/apple-touch-icon.png",
+"src": "assets/logos/tnm.png"
+},
+"uffizi": {
+"from": "https://www.datocms-assets.com/103094/1696254803-favicon_uffizi.png?auto=format&h=192&w=192",
+"src": "assets/logos/uffizi.png"
+},
+"va": {
+"from": "https://www.vam.ac.uk/assets/favicon/apple-touch-icon-180x180-39ebb34bd076605b5b06bdfd7a3f4c22d2684141dfaba350d0c2a2680d986ff4.png",
+"src": "assets/logos/va.png"
+},
+"vasa": {
+"from": "https://www.vasamuseet.se/Frontend/Images/favicons/vasamuseet/apple-touch-icon.png",
+"src": "assets/logos/vasa.png"
+},
+"vatican": {
+"from": "https://www.museivaticani.va/favicon.ico",
+"src": "assets/logos/vatican.ico"
+},
+"zeitz": {
+"from": "https://zeitzmocaa.museum/wp-content/uploads/2022/11/cropped-favicon-180x180.png",
+"src": "assets/logos/zeitz.png"
+}
+}
