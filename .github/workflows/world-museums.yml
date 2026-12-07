@@ -9,6 +9,7 @@ permissions: { contents: write }
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 90  # a few hundred Wikidata queries; stop a stuck run well before the 6 h default
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/world_museums.py data/world-museums.json
