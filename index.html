@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wall of Museums</title>
+<meta name="description" content="The world's museums on one wall and one map: art, history, science and memory museums, with their festivals, free days and ways to take part. Free, works offline.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Wall of Museums"><meta property="og:title" content="Wall of Museums: the world's museums and how to visit them">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#5b2a86">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header class="fbar">
+  <div class="brand">
+    <b><a class="home" href="#wall"><img class="lgm" src="assets/logo.svg" alt="" width="24" height="24"><span class="swap" aria-hidden="true">Wall</span><span class="visually-hidden">Wall</span>&nbsp;of Museums</a></b>
+    <span class="bt">Museums of the world, and how to visit them</span>
+    <label class="find"><span class="visually-hidden">Search museums, places and events</span><input type="search" id="q" placeholder="Search museums, cities, events…" autocomplete="off"></label>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#wall">Wall</a><a href="#map">Map</a><a href="#events">Events</a><a href="#about">About</a>
+  </nav>
+  <div class="fb-l" id="kinds" role="group" aria-label="Kind of museum"></div>
+</header>
+<p class="empty" id="loading" role="status">Opening the museums…</p>
+
+<main class="view" id="wall" hidden>
+  <div class="top">
+    <h1>The world’s museums, on one wall</h1>
+    <p class="sub">Art, history, science, natural history and memory museums, with their festivals, free days, late nights and projects anyone can join. Tap a box to open it.</p>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="scroll-y"><div id="boxes"></div></div>
+</main>
+
+<main class="view" id="map" hidden>
+  <div class="mapbar">
+    <p class="sub" id="map-note"></p>
+    <label class="ws"><input type="checkbox" id="world-toggle" checked> Every museum on Wikidata</label>
+  </div>
+  <div class="mapgrid">
+    <div class="mapwrap" id="mapwrap">
+      <svg id="svg" class="map" role="img" aria-label="World map of museums"></svg>
+      <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zreset" aria-label="Show the whole world">⌂</button></div>
+      <div class="pop" id="pop" hidden></div>
+    </div>
+    <aside class="inview"><h5 id="inview-title">In view</h5><ol id="inview"></ol></aside>
+  </div>
+</main>
+
+<main class="view" id="events" hidden>
+  <div class="top">
+    <h1>When to visit</h1>
+    <p class="sub">Museum nights, festivals and days that come round every year, from this month on, then free days and ways to take part at any time. Months are the usual month: check the museum’s own page for this year’s dates.</p>
+  </div>
+  <div class="scroll-y"><div id="months"></div><h2 class="vh">Any time</h2><div id="anytime"></div></div>
+</main>
+
+<main class="view" id="about" hidden>
+  <div class="scroll-y prose">
+    <h1>About Wall of Museums</h1>
+    <p>Museums keep the paintings, fossils, machines, sacred objects and everyday things that tell us who we have been. Most of them welcome everyone in some way: a free day, a late night, a festival, a talk, or a project you can join from home. This guide puts them on one wall and one map so that you can find them.</p>
+    <p>It is a sister of <a href="https://omshivaprakash.github.io/wall-of-archives/">Wall of Archives</a>, <a href="https://omshivaprakash.github.io/filmfest-guide/">FilmFest Guide</a> and <a href="https://omshivaprakash.github.io/litfest-speaker-guide/">LitFest Guide</a>, and is built the same way: free, no account, no ads, and it keeps working without internet after your first visit.</p>
+    <h2>Two layers</h2>
+    <p><b>The map</b> shows every museum on Wikidata that has a location (<span id="n-world"></span>), refreshed every week. <b>The wall</b> is a hand-picked list of <span id="n-wall"></span> museums in <span id="n-countries"></span> countries, each with what it holds and how to visit it.</p>
+    <h2>Can I trust it?</h2>
+    <p>Mostly, with care. Event months are the usual month, not this year’s dates, unless a date is shown, and that date was checked against the organiser’s own page. Free days and ticket rules change: the museum’s own site is always the final word. Wikidata entries are added by volunteers, so some are misplaced, closed or duplicated.</p>
+    <h2>Open data</h2>
+    <p>The wall is open data under CC BY 4.0 in <code>data/museums.json</code>. The world layer comes from Wikidata (CC0). Country outlines are Natural Earth (public domain).</p>
+    <h2>Add a museum</h2>
+    <p>Missing a museum, or an event? Add it on Wikidata and it will reach the map within a week, or open an issue or pull request on the project’s GitHub repository to add it to the wall.</p>
+  </div>
+</main>
+</div>
+
+<dialog id="detail" aria-labelledby="d-name"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div id="detail-content"></div></dialog>
+<script src="geo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
