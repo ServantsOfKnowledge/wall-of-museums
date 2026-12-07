@@ -1,0 +1,19 @@
+name: world-museums
+on:
+  schedule: [{ cron: '43 4 * * 1' }]   # UTC, weekly
+  push:
+    branches: [main]
+    paths: ['tools/world_museums.py', '.github/workflows/world-museums.yml']
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/world_museums.py data/world-museums.json
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add data/world-museums.json
+          git diff --cached --quiet || (git commit -m 'Refresh world museums from Wikidata' && git pull --rebase && git push)
