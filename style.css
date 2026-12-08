@@ -204,3 +204,11 @@ dialog .treasure b { display: block; font-size: 11px; letter-spacing: .06em; tex
 .wlist li { break-inside: avoid; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .wlist span { color: var(--muted); font-size: 12px; }
 .wdot { background: var(--muted); }
+
+/* ‹ › on strips that scroll sideways (see hintScroll in app.js) */
+.more { position: sticky; z-index: 1; flex: 0 0 34px; align-self: stretch; display: grid; place-items: center; border: 0; padding: 0; font: 700 20px/1 var(--body, inherit); color: var(--accent); visibility: hidden; cursor: pointer; }
+.more.prev { left: 0; margin-right: -34px; background: linear-gradient(to left, transparent, var(--bg) 55%); justify-items: start; }
+.more.next { right: 0; margin-left: -34px; background: linear-gradient(to right, transparent, var(--bg) 55%); justify-items: end; }
+[data-more~="left"] > .more.prev, [data-more~="right"] > .more.next { visibility: visible; }
+.fb-l > .more.prev, .places > .more.prev { margin-right: -40px; } .fb-l > .more.next, .places > .more.next { margin-left: -40px; } /* cancel the strip's 6px gap */
+.cards > .more.prev { margin-right: -44px; } .cards > .more.next { margin-left: -44px; } /* and the cards' 10px gap */

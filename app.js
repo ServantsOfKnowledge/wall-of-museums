@@ -1,5 +1,19 @@
 {
 const KINDS = { art: 'Art', history: 'History and culture', archaeology: 'Archaeology', nature: 'Natural history', science: 'Science and technology', people: 'People and cultures', memory: 'Memory and human rights', design: 'Design and craft', museum: 'Other museums' };
+// Wikidata files most places under the plain class (just "museum"); these sort them by words in their name, first match wins, accents stripped.
+const OTHER = 'museum', NAMED = [
+  ['memory', /holocaust|shoah|genocid|resist|resist|resisten|widerstand|deport|memorial|gedenk|memorial|memoria|peace|frieden|pace\b|paz\b|human rights|prison|gefangnis|gulag|slavery|esclav|apartheid/i],
+  ['nature', /natur|natural history|zoolog|botan|geolog|paleont|palaeont|palaont|fossil|dinosaur|mineral|aquarium|herbar|shell|insect|butterfl|bird|ornit|wildlife|ocean|sea life|meer\b|jardin|garden|garten|parque natural|nationalpark|national park/i],
+  ['archaeology', /archaeolog|archeolog|archaolog|arqueolog|archeolog|археолог|antiquit|antik|ancient|roman\b|romisch|romain|romano|romana|egypt|fouilles|excavat|ausgrabung|scavi|ruins|ruinas|site museum|museo de sitio|parco archeo|parc archeo|tomb|tumul|lapidar|limes|pyramid|castro\b|villa romana/i],
+  ['science', /scien|wissenschaft|technik|technolog|techni|tecnolog|industr|railway|railroad|eisenbahn|bahn|ferrocarril|ferrovi|chemin de fer|tram|locomot|transport|verkehr|aviation|aero|luftfahrt|flug|aircraft|space|planetar|automobil|auto\b|car\b|cars\b|motor|vehicle|fahrzeug|bus\b|truck|tractor|traktor|fire|feuerwehr|bombeiro|bomberos|pompier|ship|schiff|boat|lighthouse|leuchtturm|mining|mine\b|bergbau|bergwerk|miniera|mina\b|salt|salz|mill\b|mills\b|muhle|moulin|molino|mulino|windmill|watermill|forge|smith|schmiede|iron|steel|eisen|coal|kohle|oil|ol\b|petrol|gas\b|electric|elektr|power|energy|energie|radio|telecom|telefon|post|computer|comput|clock|uhr|horolog|watch|medic|medizin|medec|pharma|apothek|farmac|hospital|surgeon|dental|veterin|agricult|landwirtschaft|farm|bauern|rural|wine|enolog|wein|vin\b|vino|brew|brauerei|beer|bier|distill|tobacco|tabak|sugar|zucker|bread|brot|coffee|tea\b|paper|papier|printing|druck|stampa|imprenta|typograph|textil.*fabrik|factory|fabrik|works\b|wireless|nuclear|atom|rocket|weights|measures|mathemat|physic|chemi/i],
+  ['design', /design|craft|kunsthandwerk|handwerk|artisan|artesan|artigian|decorative|applied art|angewandte|arts deco|textile|textil|lace|spitze|dentelle|fashion|mode\b|costume|kostum|tracht|toy|spielzeug|jouet|juguete|giocattol|doll|puppen|poupee|muneca|furniture|mobel|ceram|keramik|ceramique|ceramica|ceramica|porcelain|porzellan|porcelaine|pottery|topfer|faience|glass|glasmuse|verre|vidrio|vetro|jewel|schmuck|bijou|silver|silber|gold\b|clock|watchmak|poster|graphic|typo|shoe|schuh|hat\b|hut\b|umbrella|bag|carpet|teppich|tapestr|wallpaper|lacquer|bamboo|knife|messer|weav|weber|tissage|embroider|stick/i],
+  ['people', /house|haus\b|hausl|hof\b|casa|maison|home\b|birthplace|geburtshaus|maison natale|casa natal|casa museo|casa-museo|museu casa|dom\b|dum|domek|atelier|studio|residence|residenz|villa|manor|gutshaus|herrenhaus|cottage|cabin|homestead|farmhouse|ethnograph|ethnolog|etnograf|etnolog|етнограф|этнограф|anthropolog|folk|volk|people|popolo|popular|pueblo|indigen|comunitari|communautaire|native|aborigin|tribal|maori|sami|first nations|ecomus|ecomus|freilicht|open-air|open air|skansen|village|dorf|pioneer|pionier|settler|emigra|immigra|jewish|judisch|juif|judio|ebraic|roma\b|romany|romani\b|gypsy|minority|culture|cultura|kultur|kulturhaus|traditional/i],
+  ['art', /\bart\b|\barts\b|\barte\b|\bartes\b|kunst|beaux-arts|bellas artes|belle arti|pinacot|pinakot|galler|galerie|galeria|galeria|painting|painter|peint|pintur|pittur|maler|sculpt|skulptur|escultur|scultur|photograph|fotograf|photo|print|grafik|gravure|icon|ikon|drawing|zeichnung|dessin|watercolor|aquarel|mosaic|mosaik|artist|kunstler|artiste|artista|modern|contemporary|zeitgenoss|contempor|kunsthalle|художеств|美術館|美术馆|미술관/i],
+  ['history', /histor|heritage|erbe|patrimo|local|lokal|stadt|city|citta|ciudad|ville|town|municipal|civico|civic|civico|comunale|gemeinde|county|county|regional|region|provin|landes|kreis|bezirk|district|kraj|krajow|regionaln|ziemi|okreg|краевед|краев|county|state museum|national museum|nationalmuseum|museo nacional|musee national|museo nazionale|landesmuseum|palace|palast|palais|palacio|palazzo|castle|schloss|burg\b|chateau|castillo|castello|zamek|hrad|tower|turm|abbey|kloster|monaster|abbaye|abbazia|cathedral|dom\b|kathedr|catedral|cattedr|treasur|schatz|tesoro|tresor|church|kirche|eglise|iglesia|chiesa|diocesan|parrocchial|eclesi|ecclesi|basilica|diozes|diocesano|religio|sacred|sacra|sakral|bible|bibel|islam|buddh|temple|tempel|mosque|synagog|parroqu|parish|mission|convent|kloster|chapel|kapelle|chapelle|capilla|cappella|coin|munz|numism|stamp|briefmark|philatel|map|karten|archiv|document|library|bibliot|literatur|literar|poet|dichter|writer|schriftsteller|author|music|musik|musee de la musique|instrument|organ|orgel|theat|theater|teatro|film|cinema|kino|sport|olymp|football|fußball|ski|golf|baseball|cricket|horse|pferd|police|polizei|gendarm|custom|zoll|school|schul|scuola|escola|escuela|ecole|universit|college|academ|freemason|masonic|odd fellows|heimat|hembygd|bygdemuse|heemkunde|streekmuse|war\b|guerra|guerre|krieg|wojn|воин|military|militar|militaire|militar|army|armee|ejercito|regiment|battle|bataille|batalla|schlacht|bunker|fort\b|fortress|festung|forteresse|maritime|marine|naval|infantry|fusilier|rifles|hussar|dragoon|cavalry|artillery|lancer|regiment|banknote|money|geld|資料館|历史|歷史/i],
+  // "Braintree Museum", "Changzhi Museum": a museum named after its town is nearly always the local history museum.
+  ['history', /^\p{Lu}[\p{L}'.-]+( \p{Lu}[\p{L}'.-]+)? Museum$/u],
+];
+const kindOf = n => (NAMED.find(([, re]) => re.test(n.normalize('NFD').replace(/[\u0300-\u036f]/g, ''))) || [OTHER])[0];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const NE_NAME = { 'United States': 'United States of America', 'Vatican City': 'Vatican' };
 const ANY = [['volunteer', 'Take part from home or in person'], ['online', 'Explore online'], ['open', 'Visit: free days, tickets and open hours'], ['', 'Exhibitions, talks and workshops through the year']];
@@ -8,7 +22,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const col = k => `var(--${KINDS[k] ? k : 'museum'})`;
 const px = lon => (lon + 180) / 360 * GEO.W, py = lat => (GEO.N - Math.max(GEO.S, Math.min(GEO.N, lat))) / (GEO.N - GEO.S) * GEO.H;
 const state = { kind: '', q: '', view: 'wall', country: '', st: '', city: '', near: null };
-let WV = [], WC = -1, WS = -1, WI = -1, refit = false;
+let WV = [], WC = -1, WS = -1, WI = -1, WK = -1, refit = false;
 let A = [], DAYS = [], WORLD = [], byId = {}, LOGOS = {}, DECK = [];
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const shuffle = l => { for (let i = l.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [l[i], l[j]] = [l[j], l[i]]; } return l; };
@@ -35,10 +49,11 @@ const ownTag = a => a.own === 'private' ? ' · private' : ' · government';
 const kindTag = k => `<span class="kindtag"><i class="dot" style="background:${col(k)}"></i>${esc(KINDS[k] || 'Museum')}</span>`;
 
 function chips() {
-  const counts = {}; for (const a of A) counts[a.kind] = (counts[a.kind] || 0) + 1;
-  $('kinds').innerHTML = `<button type="button" class="fchip" data-k="" aria-pressed="${!state.kind}">All <small>${A.length}</small></button>` +
+  const counts = {}, onWall = new Set(A.map(a => a.wikidata)), world = WK < 0 ? [] : WORLD.filter(w => !onWall.has(w[4]));
+  for (const k of [...A.map(a => a.kind), ...world.map(w => w[WK])]) counts[k] = (counts[k] || 0) + 1;
+  $('kinds').innerHTML = `<button type="button" class="fchip" data-k="" aria-pressed="${!state.kind}">All <small>${(A.length + world.length).toLocaleString()}</small></button>` +
     ['government', 'private'].map(o => `<button type="button" class="fchip own" data-k="${o}" aria-pressed="${state.kind === o}">${o === 'government' ? 'Government' : 'Private'} <small>${A.filter(a => a.own === o).length}</small></button>`).join('') +
-    Object.keys(KINDS).filter(k => counts[k]).map(k => `<button type="button" class="fchip" data-k="${k}" aria-pressed="${state.kind === k}"><i style="background:${col(k)}"></i>${esc(KINDS[k])} <small>${counts[k]}</small></button>`).join('');
+    Object.keys(KINDS).filter(k => counts[k]).map(k => `<button type="button" class="fchip" data-k="${k}" aria-pressed="${state.kind === k}"><i style="background:${col(k)}"></i>${esc(KINDS[k])} <small>${counts[k].toLocaleString()}</small></button>`).join('');
 }
 
 function wall() {
@@ -210,8 +225,9 @@ function places() {
   $('f-state').disabled = $('f-city').disabled = !state.country;
   $('f-radius').hidden = !state.near; $('f-radius').value = state.near?.r || 25; $('f-clear').hidden = !placeOn();
 }
+function worldView() { WV = placeOn() || KINDS[state.kind] ? WORLD.filter(w => (!KINDS[state.kind] || w[WK] === state.kind) && placeOk(w[3], w[WS], w[WC], w[1], w[2])) : WORLD; }
 function placed() {
-  WV = placeOn() ? WORLD.filter(w => placeOk(w[3], w[WS], w[WC], w[1], w[2])) : WORLD;
+  worldView();
   places(); render(); worldD(); showMe();
   if (state.view === 'map') fitPlace(); else refit = placeOn();
 }
@@ -264,7 +280,23 @@ $('world-toggle').onchange = afterMove;
 new ResizeObserver(() => built && afterMove()).observe($('mapwrap'));
 
 /* ---- routing and events ---- */
-function render() { chips(); wall(); events(); dots(); }
+function render() { chips(); wall(); events(); dots(); document.querySelectorAll('.cards').forEach(hintScroll); }
+// Strips that scroll sideways get ‹ › buttons, shown only on the edge that has more; data-more names those edges.
+// The buttons are hidden from screen readers and Tab: Tab still reaches every item, and focus scrolls it into view.
+function hintScroll(strip) {
+  if (strip.dataset.more != null) return;
+  const arrows = [-1, 1].map(step => { const b = document.createElement('button'); b.type = 'button'; b.className = `more ${step < 0 ? 'prev' : 'next'}`; b.textContent = step < 0 ? '‹' : '›'; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); b.onclick = () => strip.scrollBy({ left: step * strip.clientWidth * 0.7, behavior: 'smooth' }); return b; });
+  const update = () => {
+    if (!strip.contains(arrows[0])) strip.prepend(arrows[0]), strip.append(arrows[1]);
+    strip.dataset.more = [strip.scrollLeft > 2 && 'left', strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 2 && 'right'].filter(Boolean).join(' ');
+  };
+  strip.addEventListener('scroll', update, { passive: true });
+  strip.addEventListener('focusin', e => e.target.matches(':focus-visible') && e.target.scrollIntoView({ block: 'nearest', inline: 'center' }));
+  new ResizeObserver(update).observe(strip);
+  new MutationObserver(update).observe(strip, { childList: true });
+  update();
+}
+['kinds', 'places'].forEach(id => hintScroll($(id))); hintScroll(document.querySelector('.tabs'));
 function route() {
   const h = location.hash.slice(1) || 'wall', open = h.startsWith('a-') && h.slice(2);
   state.view = ['wall', 'map', 'events', 'about'].includes(h) ? h : state.view;
@@ -281,7 +313,7 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-stamp]'); if (s) { const id = s.dataset.stamp, add = !PASS.has(id); if (add) PASS.add(id); else PASS.delete(id); savePass(); detail(id, add); return; }
   const wb = e.target.closest('button[data-w]'); if (wb) { const w = WV.find(x => x[4] === wb.dataset.w); if (w) { toMap(); fly(px(w[2]), py(w[1]), GEO.W / 40); wpop(w); } return; }
   if (e.target.closest('#shuffle')) { shuffle(DECK); wall(); return; }
-  const k = e.target.closest('.fchip'); if (k) { state.kind = k.dataset.k; render(); return; }
+  const k = e.target.closest('.fchip'); if (k) { state.kind = k.dataset.k; worldView(); render(); worldD(); return; }
   const f = e.target.closest('[data-focus]'); if (f) { $('detail').close(); const a = byId[f.dataset.focus]; setTimeout(() => { if (!built) { buildMap(); dots(); } focus(a); }, 0); return; }
   const b = e.target.closest('button[data-id]'); if (b) { if (state.view === 'map' && b.closest('.inview')) focus(byId[b.dataset.id]); detail(b.dataset.id); }
 });
@@ -292,7 +324,8 @@ document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.targ
 
 Promise.all([fetch('data/museums.json').then(r => r.json()), fetch('data/world-museums.json').then(r => r.ok ? r.json() : { museums: [] }).catch(() => ({ museums: [] })), fetch('data/logos.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))]).then(([wallData, world, logos]) => {
   LOGOS = logos;
-  A = wallData.museums.map(a => ({ ...a, events: a.events || [] })); DAYS = wallData.days || []; WORLD = world.museums || []; WV = WORLD; WC = (world.fields || []).indexOf('city'); WS = (world.fields || []).indexOf('state'); WI = (world.fields || []).indexOf('image');
+  A = wallData.museums.map(a => ({ ...a, events: a.events || [] })); DAYS = wallData.days || []; WORLD = world.museums || []; WV = WORLD; WC = (world.fields || []).indexOf('city'); WS = (world.fields || []).indexOf('state'); WI = (world.fields || []).indexOf('image'); WK = (world.fields || []).indexOf('kind');
+  if (WK >= 0) for (const w of WORLD) if (w[WK] === OTHER) w[WK] = kindOf(w[0]);
   byId = Object.fromEntries(A.map(a => [a.id, a])); DECK = shuffle(A.filter(a => a.treasure)); savePass();
   $('n-wall').textContent = A.length; $('n-countries').textContent = new Set(A.map(a => a.country)).size;
   $('n-world').textContent = WORLD.length ? `${WORLD.length.toLocaleString()} as of ${world.retrieved}` : 'filled in by the weekly refresh';
