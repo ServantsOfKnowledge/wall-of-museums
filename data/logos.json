@@ -12,7 +12,7 @@
 "src": "assets/logos/annefrank.png"
 },
 "apartheid": {
-"from": "https://www.apartheidmuseum.org/favicons/apple-touch-icon.png",
+"from": "https://icons.duckduckgo.com/ip3/www.apartheidmuseum.org.ico",
 "src": "assets/logos/apartheid.png"
 },
 "australianmuseum": {
@@ -30,6 +30,10 @@
 "cmhr": {
 "from": "https://humanrights.ca/themes/custom/cmhr/favicons/icon-192x192.png",
 "src": "assets/logos/cmhr.png"
+},
+"colombo": {
+"from": "https://www.museum.gov.lk/favicon.ico",
+"src": "assets/logos/colombo.ico"
 },
 "csmvs": {
 "from": "https://www.csmvs.in/Images/favicon.jpg",
@@ -76,8 +80,8 @@
 "src": "assets/logos/kgm.png"
 },
 "larco": {
-"from": "https://www.museolarco.org/wp-includes/images/w-logo-blue-white-bg.png",
-"src": "assets/logos/larco.png"
+"from": "https://www.museolarco.org/wp-content/themes/mltheme/favicon.gif",
+"src": "assets/logos/larco.gif"
 },
 "leeum": {
 "from": "https://www.leeumhoam.org/img/leeumhoam-favicon-d08036ba2a15565751262427fb9d85a3.svg",
@@ -140,7 +144,7 @@
 "src": "assets/logos/mona.png"
 },
 "mplus": {
-"from": "https://www.mplus.org.hk/apple-touch-icon-152x152.png",
+"from": "https://icons.duckduckgo.com/ip3/www.mplus.org.hk.ico",
 "src": "assets/logos/mplus.png"
 },
 "munch": {
