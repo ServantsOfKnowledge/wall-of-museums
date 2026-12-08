@@ -168,6 +168,8 @@ a.kpi:hover { background: var(--tint); }
 .box .back span { font-size: 13px; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 @media (hover: hover) { .box:hover .back { opacity: 1; transform: none; } }
 dialog .stamp { float: right; margin: 0 28px 0 8px; padding: 3px 9px; border: 2px solid var(--accent); border-radius: 6px; color: var(--accent); font: 800 11px var(--body); letter-spacing: .08em; text-transform: uppercase; transform: rotate(-6deg); }
+dialog .stamp { background: none; cursor: pointer; }
+dialog .stamp[aria-pressed="false"] { border-style: dashed; transform: none; }
 dialog .stamp.new { animation: thunk .45s cubic-bezier(.3,1.6,.5,1); }
 @keyframes thunk { from { transform: scale(2.2) rotate(-18deg); opacity: 0; } }
 dialog .treasure { background: var(--tint); border-radius: 10px; padding: 10px 12px; }

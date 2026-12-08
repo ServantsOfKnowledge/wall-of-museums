@@ -72,7 +72,7 @@ function passport() {
   const seen = A.filter(a => PASS.has(a.id)), by = {};
   for (const a of seen) (by[a.country] ||= []).push(a);
   const cs = Object.keys(by).sort();
-  $('detail-content').innerHTML = `<h2 id="d-name">Your museum passport</h2><p class="meta">${seen.length ? `${seen.length} of ${A.length} museums, in ${cs.length} ${cs.length === 1 ? 'country' : 'countries'}. Open a museum to stamp it.` : 'Open any museum to get your first stamp.'}</p>
+  $('detail-content').innerHTML = `<h2 id="d-name">Your museum passport</h2><p class="meta">${seen.length ? `${seen.length} of ${A.length} museums, in ${cs.length} ${cs.length === 1 ? 'country' : 'countries'}. Been to another? Open it and tap “I’ve been here”.` : 'Been to a museum? Open it and tap “I’ve been here” to get your first stamp.'}</p>
     <div class="stamps">${cs.map((c, i) => `<div class="pstamp" style="--tilt:${(i * 37 % 9) - 4}deg"><b>${esc(c)}</b>${by[c].map(a => `<button type="button" data-id="${esc(a.id)}">${esc(a.name)}</button>`).join('')}</div>`).join('')}</div>${seen.length ? '<p class="meta">Kept only in this browser.</p>' : ''}`;
   if (!$('detail').open) $('detail').showModal();
 }
@@ -97,11 +97,10 @@ function events() {
   }).join('');
 }
 
-function detail(id) {
+function detail(id, fresh) {
   const a = byId[id]; if (!a) return;
   const ev = a.events.map(e => `<li><span>${e.u ? `<a href="${esc(e.u)}">${esc(e.t)}</a>` : esc(e.t)}</span><span class="when">${esc(e.when || (e.m ? 'Usually ' + MONTHS[e.m - 1] : 'Any time'))}</span></li>`).join('');
-  const fresh = !PASS.has(id); if (fresh) { PASS.add(id); savePass(); }
-  $('detail-content').innerHTML = `<p class="stamp${fresh ? ' new' : ''}">${fresh ? `Stamped · ${PASS.size}` : 'In your passport'}</p>${logo(a, 'dlg')}${kindTag(a.kind)}<h2 id="d-name">${esc(a.name)}</h2><p class="meta">${place(a)}${a.founded ? ' · since ' + esc(a.founded) : ''}${ownTag(a)}</p><p>${esc(a.about)}</p>${a.treasure ? `<p class="treasure"><b>Treasure</b>${esc(a.treasure)}</p>` : ''}<h5 class="vh">How to visit</h5><ul>${ev}</ul>
+  $('detail-content').innerHTML = `<button type="button" class="stamp${fresh ? ' new' : ''}" data-stamp="${esc(id)}" aria-pressed="${PASS.has(id)}">${PASS.has(id) ? (fresh ? `Stamped · ${PASS.size}` : 'Visited ✓') : 'I’ve been here'}</button>${logo(a, 'dlg')}${kindTag(a.kind)}<h2 id="d-name">${esc(a.name)}</h2><p class="meta">${place(a)}${a.founded ? ' · since ' + esc(a.founded) : ''}${ownTag(a)}</p><p>${esc(a.about)}</p>${a.treasure ? `<p class="treasure"><b>Treasure</b>${esc(a.treasure)}</p>` : ''}<h5 class="vh">How to visit</h5><ul>${ev}</ul>
     <div class="links">${a.url ? `<a href="${esc(a.url)}">Official site ›</a>` : ''}<a href="https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(a.name)}">Wikipedia ›</a>${a.lat != null ? `<a href="#map" data-focus="${esc(a.id)}">Show on map ›</a>` : ''}</div>`;
   if (!$('detail').open) $('detail').showModal();
   if (fresh && [5, 10, 25, 50, 100, A.length].includes(PASS.size)) confetti();
@@ -275,6 +274,8 @@ function route() {
   if (open) detail(open); else if ($('detail').open) $('detail').close();
 }
 document.addEventListener('click', e => {
+  // Stamps only on the viewer's say-so; tapping again takes the stamp back off.
+  const s = e.target.closest('[data-stamp]'); if (s) { const id = s.dataset.stamp, add = !PASS.has(id); if (add) PASS.add(id); else PASS.delete(id); savePass(); detail(id, add); return; }
   const wb = e.target.closest('button[data-w]'); if (wb) { const w = WV.find(x => x[4] === wb.dataset.w); if (w) { toMap(); fly(px(w[2]), py(w[1]), GEO.W / 40); wpop(w); } return; }
   if (e.target.closest('#shuffle')) { shuffle(DECK); wall(); return; }
   const k = e.target.closest('.fchip'); if (k) { state.kind = k.dataset.k; render(); return; }
