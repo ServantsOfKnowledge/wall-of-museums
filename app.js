@@ -8,7 +8,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const col = k => `var(--${KINDS[k] ? k : 'museum'})`;
 const px = lon => (lon + 180) / 360 * GEO.W, py = lat => (GEO.N - Math.max(GEO.S, Math.min(GEO.N, lat))) / (GEO.N - GEO.S) * GEO.H;
 const state = { kind: '', q: '', view: 'wall', country: '', st: '', city: '', near: null };
-let WV = [], WC = -1, WS = -1, refit = false;
+let WV = [], WC = -1, WS = -1, WI = -1, refit = false;
 let A = [], DAYS = [], WORLD = [], byId = {}, LOGOS = {}, DECK = [];
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const shuffle = l => { for (let i = l.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [l[i], l[j]] = [l[j], l[i]]; } return l; };
@@ -28,6 +28,8 @@ const matches = a => placeOk(a.country, a.state, cityOf(a), a.approx ? null : a.
 const shown = () => A.filter(matches);
 const nextMonth = a => { const now = new Date().getMonth() + 1, ms = a.events.map(e => e.m).filter(Boolean); return ms.length ? ms.sort((x, y) => ((x - now + 12) % 12) - ((y - now + 12) % 12))[0] : null; };
 const place = a => a.city === a.country ? esc(a.country) : `${esc(a.city)}, ${esc(a.country)}`;
+// A photo of the place from Wikimedia Commons (file name from Wikidata, via tools/photos.py); hidden if it fails to load.
+const photo = f => f ? `<figure class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=640" alt="" loading="lazy" onerror="this.parentNode.remove()"><figcaption><a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f)}" target="_blank" rel="noopener">Photo: Wikimedia Commons</a></figcaption></figure>` : '';
 const logo = (a, cls) => LOGOS[a.id] ? `<img class="${cls}" src="${esc(LOGOS[a.id].src)}" alt="" loading="lazy">` : '';
 const ownTag = a => a.own === 'private' ? ' · private' : ' · government';
 const kindTag = k => `<span class="kindtag"><i class="dot" style="background:${col(k)}"></i>${esc(KINDS[k] || 'Museum')}</span>`;
@@ -103,6 +105,7 @@ function detail(id) {
   const fresh = !PASS.has(id); if (fresh) { PASS.add(id); savePass(); }
   $('detail-content').innerHTML = `<p class="stamp${fresh ? ' new' : ''}">${fresh ? `Stamped · ${PASS.size}` : 'In your passport'}</p>${logo(a, 'dlg')}${kindTag(a.kind)}<h2 id="d-name">${esc(a.name)}</h2><p class="meta">${place(a)}${a.founded ? ' · since ' + esc(a.founded) : ''}${ownTag(a)}</p><p>${esc(a.about)}</p>${a.treasure ? `<p class="treasure"><b>Treasure</b>${esc(a.treasure)}</p>` : ''}<h5 class="vh">How to visit</h5><ul>${ev}</ul>
     <div class="links">${a.url ? `<a href="${esc(a.url)}">Official site ›</a>` : ''}<a href="https://en.wikipedia.org/wiki/Special:Search?search=${encodeURIComponent(a.name)}">Wikipedia ›</a>${a.lat != null ? `<a href="#map" data-focus="${esc(a.id)}">Show on map ›</a>` : ''}</div>`;
+  $('detail-content').querySelector('.meta').insertAdjacentHTML('afterend', photo(a.photo));
   if (!$('detail').open) $('detail').showModal();
   if (fresh && [5, 10, 25, 50, 100, A.length].includes(PASS.size)) confetti();
 }
@@ -169,7 +172,7 @@ $('surprise').onclick = () => {
 };
 $('passport').onclick = passport;
 const km = (la1, lo1, la2, lo2) => { const r = Math.PI / 180, h = Math.sin((la2 - la1) * r / 2) ** 2 + Math.cos(la1 * r) * Math.cos(la2 * r) * Math.sin((lo2 - lo1) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
-const wpop = w => { $('pop').innerHTML = `<b>${esc(w[0])}</b><br>${esc([w[WC], w[WS], w[3]].filter(Boolean).join(', '))} · ${esc(KINDS[w[5]] || 'Museum')} · from Wikidata<br><a href="https://www.wikidata.org/wiki/${esc(w[4])}">Open on Wikidata ›</a>`; $('pop').hidden = false; };
+const wpop = w => { $('pop').innerHTML = `${photo(w[WI])}<b>${esc(w[0])}</b><br>${esc([w[WC], w[WS], w[3]].filter(Boolean).join(', '))} · ${esc(KINDS[w[5]] || 'Museum')} · from Wikidata<br><a href="https://www.wikidata.org/wiki/${esc(w[4])}">Open on Wikidata ›</a>`; $('pop').hidden = false; };
 const say = h => { $('place-note').innerHTML = h; };
 function showMe() { if (!built) return; const p = state.near; me.style.display = p ? '' : 'none'; if (p) { me.setAttribute('cx', px(p.lon)); me.setAttribute('cy', py(p.lat)); } }
 function nearMe() {
@@ -288,7 +291,7 @@ document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.targ
 
 Promise.all([fetch('data/museums.json').then(r => r.json()), fetch('data/world-museums.json').then(r => r.ok ? r.json() : { museums: [] }).catch(() => ({ museums: [] })), fetch('data/logos.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))]).then(([wallData, world, logos]) => {
   LOGOS = logos;
-  A = wallData.museums.map(a => ({ ...a, events: a.events || [] })); DAYS = wallData.days || []; WORLD = world.museums || []; WV = WORLD; WC = (world.fields || []).indexOf('city'); WS = (world.fields || []).indexOf('state');
+  A = wallData.museums.map(a => ({ ...a, events: a.events || [] })); DAYS = wallData.days || []; WORLD = world.museums || []; WV = WORLD; WC = (world.fields || []).indexOf('city'); WS = (world.fields || []).indexOf('state'); WI = (world.fields || []).indexOf('image');
   byId = Object.fromEntries(A.map(a => [a.id, a])); DECK = shuffle(A.filter(a => a.treasure)); savePass();
   $('n-wall').textContent = A.length; $('n-countries').textContent = new Set(A.map(a => a.country)).size;
   $('n-world').textContent = WORLD.length ? `${WORLD.length.toLocaleString()} as of ${world.retrieved}` : 'filled in by the weekly refresh';
