@@ -2,8 +2,8 @@ name: world-museums
 on:
   schedule: [{ cron: '43 4 * * 1' }]   # UTC, weekly
   push:
-    branches: [main]
-    paths: ['tools/world_museums.py', 'tools/places.py', 'tools/photos.py', '.github/workflows/world-museums.yml']
+    branches: [main, claude/project-thread-94njka]
+    paths: ['tools/world_museums.py', 'tools/places.py', 'tools/photos.py', 'tools/logos.py', '.github/workflows/world-museums.yml']
   workflow_dispatch:
 permissions: { contents: write }
 jobs:
@@ -19,8 +19,10 @@ jobs:
         continue-on-error: true  # cities and states are extras: a failure here must not lose the refreshed map
       - run: python3 tools/photos.py data/world-museums.json data/museums.json
         continue-on-error: true  # photos are extras too
+      - run: pip install pillow && python3 tools/logos.py data/museums.json
+        continue-on-error: true  # logos are extras too
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          git add data/world-museums.json data/museums.json
+          git add data/world-museums.json data/museums.json assets/logos data/logos.json
           git diff --cached --quiet || (git commit -m 'Refresh world museums from Wikidata' && git pull --rebase && git push)
