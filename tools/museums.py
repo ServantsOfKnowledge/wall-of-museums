@@ -52,7 +52,7 @@ A = [
  ('lwm', 'Liberation War Museum', 'memory', 'Dhaka', 'Bangladesh', SA, 23.7816, 90.3811, 1996, None,
   'Tells the story of the 1971 Liberation War through testimony, objects and documents given by families.',
   [E('Oral history project with students', 'volunteer'), E('Exhibitions', 'exhibition')]),
- ('colombo', 'Colombo National Museum', 'history', 'Colombo', 'Sri Lanka', SA, 6.9101, 79.8609, 1877, None,
+ ('colombo', 'Colombo National Museum', 'history', 'Colombo', 'Sri Lanka', SA, 6.9101, 79.8609, 1877, 'https://www.museum.gov.lk/',
   'Sri Lanka’s oldest and largest museum, with royal regalia of the Kandyan kings and ancient sculpture.',
   [E('Exhibitions', 'exhibition')]),
  ('patan', 'Patan Museum', 'art', 'Lalitpur', 'Nepal', SA, 27.6727, 85.3253, 1997, None,
