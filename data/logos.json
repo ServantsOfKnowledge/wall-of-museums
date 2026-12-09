@@ -1,15 +1,27 @@
 {
+"acropolis": {
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Acropolis_Museum_Logo_%282011%29.svg/330px-Acropolis_Museum_Logo_%282011%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/acropolis.png"
+},
+"amnh": {
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Amnh-logo-2023.svg/330px-Amnh-logo-2023.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/amnh.png"
+},
 "annefrank": {
 "from": "https://www.annefrank.org/static/ico/apple-touch-icon.png",
 "src": "assets/logos/annefrank.png"
 },
 "apartheid": {
-"from": "https://www.apartheidmuseum.org/favicons/apple-touch-icon.png",
+"from": "https://icons.duckduckgo.com/ip3/www.apartheidmuseum.org.ico",
 "src": "assets/logos/apartheid.png"
 },
 "australianmuseum": {
 "from": "https://media.australian.museum/static/images/icon.d228cf4d0b5b.png",
 "src": "assets/logos/australianmuseum.png"
+},
+"bm": {
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/British_Museum_logo.svg/330px-British_Museum_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/bm.png"
 },
 "cern": {
 "from": "https://visit.cern/wp-content/themes/cern/public/images/LogoOutlinel-Blue.jpg",
@@ -18,6 +30,10 @@
 "cmhr": {
 "from": "https://humanrights.ca/themes/custom/cmhr/favicons/icon-192x192.png",
 "src": "assets/logos/cmhr.png"
+},
+"colombo": {
+"from": "https://www.museum.gov.lk/favicon.ico",
+"src": "assets/logos/colombo.ico"
 },
 "csmvs": {
 "from": "https://www.csmvs.in/Images/favicon.jpg",
@@ -34,6 +50,10 @@
 "deutsches": {
 "from": "https://www.deutsches-museum.de/_assets/909240caffe3cf31712d917b62241ed3/Frontend/Build/assets/icons/favicons/favicon.png",
 "src": "assets/logos/deutsches.png"
+},
+"egyptian": {
+"from": "https://egyptianmuseumcairo.eg/wp-content/uploads/2025/03/WhatsApp_Image_2025-03-13_at_11.55.06_775721ef-removebg-preview.png",
+"src": "assets/logos/egyptian.png"
 },
 "frida": {
 "from": "https://www.museofridakahlo.org.mx/wp/wp-content/uploads/2025/10/cropped-LogoMFK-01-180x180.png",
@@ -71,6 +91,14 @@
 "from": "https://www.louvre.fr/assets/favicon/apple-touch-icon-180x180.png",
 "src": "assets/logos/louvre.png"
 },
+"louvre-ad": {
+"from": "https://icons.duckduckgo.com/ip3/www.louvreabudhabi.ae.ico",
+"src": "assets/logos/louvre-ad.png"
+},
+"lwm": {
+"from": "http://www.liberationwarmuseumbd.org/front/lwm/img/site-logo.png",
+"src": "assets/logos/lwm.png"
+},
 "map": {
 "from": "https://map-india.org/wp-content/uploads/2023/01/favicon-new.png",
 "src": "assets/logos/map.png"
@@ -79,24 +107,44 @@
 "from": "https://cdn.prod.website-files.com/67338a991d8aa120d15ef8c5/673b7a16f4d7a2c8e0919a77_MASP_256.png",
 "src": "assets/logos/masp.png"
 },
+"mcn": {
+"from": "http://mcn.sn/wp-content/plugins/under-construction-page/themes/images/favicon.png",
+"src": "assets/logos/mcn.png"
+},
+"met": {
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/The_Metropolitan_Museum_of_Art_Logo.svg/330px-The_Metropolitan_Museum_of_Art_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/met.png"
+},
 "mia": {
-"from": "https://static.qm.org.qa/static/images/favicons/favicon_mia.png",
-"src": "assets/logos/mia.png"
+"from": "https://icons.duckduckgo.com/ip3/mia.org.qa.ico",
+"src": "assets/logos/mia.ico"
 },
 "mmdh": {
 "from": "https://mmdh.cl/img/icons/favicon-128x128.png",
 "src": "assets/logos/mmdh.png"
 },
+"mna": {
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Museo_Nacional_de_Antropologia_%28Mexico%29_logo.svg/330px-Museo_Nacional_de_Antropologia_%28Mexico%29_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/mna.png"
+},
+"mnba": {
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Bellasartes_logo.png/330px-Bellasartes_logo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/mnba.png"
+},
 "mni": {
 "from": "https://www.museumnasional.or.id/wp-content/uploads/2025/01/cropped-logo-black-180x180.png",
 "src": "assets/logos/mni.png"
+},
+"moma": {
+"from": "https://icons.duckduckgo.com/ip3/www.moma.org.ico",
+"src": "assets/logos/moma.ico"
 },
 "mona": {
 "from": "https://mona.net.au/apple-icon.png?170984e6eb9136bc",
 "src": "assets/logos/mona.png"
 },
 "mplus": {
-"from": "https://www.mplus.org.hk/apple-touch-icon-152x152.png",
+"from": "https://icons.duckduckgo.com/ip3/www.mplus.org.hk.ico",
 "src": "assets/logos/mplus.png"
 },
 "munch": {
@@ -115,17 +163,25 @@
 "from": "https://airandspace.si.edu/themes/nasm_theme/apple-touch-icon.png",
 "src": "assets/logos/nasm.png"
 },
+"ngma": {
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/National_Gallery_of_Modern_Art_logo_%282025%29.png/330px-National_Gallery_of_Modern_Art_logo_%282025%29.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/ngma.png"
+},
 "ngs": {
-"from": "https://www.nationalgallery.sg/content/dam/nationalgallerysg/site-images/favicon.ico",
-"src": "assets/logos/ngs.ico"
+"from": "https://www.nationalgallery.sg/content/dam/nationalgallerysg/gallery-favicon.png",
+"src": "assets/logos/ngs.png"
 },
 "ngv": {
 "from": "https://www.ngv.vic.gov.au/wp-content/themes/NGV/favicons/apple-touch-icon.png",
 "src": "assets/logos/ngv.png"
 },
 "nhm": {
-"from": "https://www.nhm.ac.uk/favicon.ico",
-"src": "assets/logos/nhm.ico"
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Natural_History_Museum_London_logo_%28large%29.svg/330px-Natural_History_Museum_London_logo_%28large%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/nhm.png"
+},
+"nmaahc": {
+"from": "https://icons.duckduckgo.com/ip3/nmaahc.si.edu.ico",
+"src": "assets/logos/nmaahc.ico"
 },
 "nmk": {
 "from": "https://www.museum.go.kr/resource/templete/manpa/favicon.png",
@@ -135,6 +191,14 @@
 "from": "https://weblinks.nationalmuseum.gov.ph/wp-content/uploads/2023/11/07114450/nationalmuseum-favicon.png",
 "src": "assets/logos/nmp.png"
 },
+"nmsg": {
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/NSMLogo.png/330px-NSMLogo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/nmsg.png"
+},
+"npm": {
+"from": "https://icons.duckduckgo.com/ip3/www.npm.gov.tw.ico",
+"src": "assets/logos/npm.png"
+},
 "oro": {
 "from": "https://www.banrepcultural.org/assets/images/apple-touch-icon.png",
 "src": "assets/logos/oro.png"
@@ -143,21 +207,37 @@
 "from": "https://www.partitionmuseum.org/wp-content/uploads/2019/09/cropped-PM-icon_512x512-1-180x180.jpg",
 "src": "assets/logos/partition.jpg"
 },
+"patan": {
+"from": "http://patanmuseum.gov.np/assets/img/nepal_logo.png",
+"src": "assets/logos/patan.png"
+},
+"polin": {
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Muzeum_Historii_%C5%BByd%C3%B3w_Polskich.png/330px-Muzeum_Historii_%C5%BByd%C3%B3w_Polskich.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/polin.png"
+},
+"prado": {
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Logo_Museo_Nacional_del_Prado.svg/330px-Logo_Museo_Nacional_del_Prado.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/prado.png"
+},
 "rijks": {
 "from": "https://www.rijksmuseum.nl/apple-touch-icon-precomposed-180x180.png",
 "src": "assets/logos/rijks.png"
 },
 "rom": {
-"from": "https://www.rom.on.ca/themes/custom/rom/favicons/apple-touch-icon.png",
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Royal_Ontario_Museum_logo.svg/330px-Royal_Ontario_Museum_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
 "src": "assets/logos/rom.png"
 },
 "sabarmati": {
-"from": "https://gandhiashramsabarmati.org/templates/gandhiashram/favicon.ico",
+"from": "https://icons.duckduckgo.com/ip3/gandhiashramsabarmati.org.ico",
 "src": "assets/logos/sabarmati.ico"
 },
 "salarjung": {
 "from": "https://salarjungmuseum.in/wp-content/uploads/2026/05/cropped-sitelogo-180x180.png",
 "src": "assets/logos/salarjung.png"
+},
+"shanghai": {
+"from": "https://icons.duckduckgo.com/ip3/www.shanghaimuseum.net.ico",
+"src": "assets/logos/shanghai.ico"
 },
 "tate": {
 "from": "https://www.tate.org.uk/favicon.ico",
@@ -171,6 +251,10 @@
 "from": "https://www.tnm.jp/themes/tnm2022/image/apple-touch-icon.png",
 "src": "assets/logos/tnm.png"
 },
+"topkapi": {
+"from": "https://www.millisaraylar.gov.tr/mslogo/kirmizi2021.ico",
+"src": "assets/logos/topkapi.ico"
+},
 "uffizi": {
 "from": "https://www.datocms-assets.com/103094/1696254803-favicon_uffizi.png?auto=format&h=192&w=192",
 "src": "assets/logos/uffizi.png"
@@ -180,12 +264,16 @@
 "src": "assets/logos/va.png"
 },
 "vasa": {
-"from": "https://www.vasamuseet.se/Frontend/Images/favicons/vasamuseet/apple-touch-icon.png",
+"from": "https://www.vasamuseet.se/apple-touch-icon-vasa.png",
 "src": "assets/logos/vasa.png"
 },
 "vatican": {
-"from": "https://www.museivaticani.va/favicon.ico",
-"src": "assets/logos/vatican.ico"
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Musei_vaticani_Coat_of_Arms.svg/330px-Musei_vaticani_Coat_of_Arms.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/vatican.png"
+},
+"warremnants": {
+"from": "https://baotangchungtichchientranh.vn/vite.svg",
+"src": "assets/logos/warremnants.svg"
 },
 "zeitz": {
 "from": "https://zeitzmocaa.museum/wp-content/uploads/2022/11/cropped-favicon-180x180.png",
