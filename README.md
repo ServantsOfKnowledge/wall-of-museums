@@ -4,7 +4,7 @@
 
 **The world's museums on one map and one wall, with the museum nights, festivals, free days and volunteer projects where anyone can visit them.**
 
-It is a sister of **[Wall of Archives](https://servantsofknowledge.github.io/wall-of-archives/)**, **[FilmFest Guide](https://omshivaprakash.github.io/filmfest-guide/)** and **[LitFest Guide](https://omshivaprakash.github.io/litfest-speaker-guide/)**, and is built the same way: one static site, no account, no ads, works offline after the first visit.
+It is a sister of **[Wall of Archives](https://servantsofknowledge.github.io/wall-of-archives/)**, **[Wall of Galleries](https://servantsofknowledge.github.io/wall-of-galleries/)** and **[Wall of Libraries](https://servantsofknowledge.github.io/wall-of-libraries/)**, and is built the same way: one static site, no account, no ads, works offline after the first visit.
 
 ## What you can do with it
 
