@@ -6,12 +6,15 @@ on:
     paths: ['tools/world_museums.py', 'tools/places.py', 'tools/photos.py', 'tools/logos.py', '.github/workflows/world-museums.yml']
   workflow_dispatch:
 permissions: { contents: write }
+# one data-writing job at a time per repo, so two jobs never rebase over each other's logos/photos
+concurrency: { group: data-writes, cancel-in-progress: false }
 jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 90  # a few hundred Wikidata queries; stop a stuck run well before the 6 h default
     steps:
       - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }  # latest branch head, not the commit that queued this run
       - run: python3 tools/world_museums.py data/world-museums.json
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
@@ -25,4 +28,4 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git add data/world-museums.json data/museums.json assets/logos data/logos.json
-          git diff --cached --quiet || (git commit -m 'Refresh world museums from Wikidata' && git pull --rebase && git push)
+          git diff --cached --quiet || (git commit -m 'Refresh world museums from Wikidata' && git pull --rebase -X theirs && git push)
