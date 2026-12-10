@@ -9,6 +9,10 @@ could not reach Wikidata, so the first run there is the first real test.
 import json, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import date
 
+# Closed, or no longer a place you can visit, though Wikidata does not say so yet (Om, 2026-12-10). Same list in all four walls.
+CLOSED = {'Q7433553',    # Science Gallery Dublin, closed 2022
+          'Q124618436'}  # Science Gallery Atlanta, now pop-ups only, no gallery
+
 UA = {'User-Agent': 'wall-of-museums-data/1.0 (open data project)', 'Accept': 'application/sparql-results+json'}
 ROOT = 'Q33506'
 # Order matters: "natural history" before "history", "decorative art" before "art".
@@ -52,7 +56,7 @@ def fetch(batch, classes, seen):
     """One query for a batch of classes; on a server timeout, split the batch in two and try each half."""
     try:
         rows = sparql(f'''SELECT ?a ?aLabel ?c ?coord ?countryLabel WHERE {{ VALUES ?c {{ {' '.join('wd:' + c for c in batch)} }}
-          ?a wdt:P31 ?c ; wdt:P625 ?coord . FILTER NOT EXISTS {{ ?a wdt:P576 [] }} OPTIONAL {{ ?a wdt:P17 ?country }}
+          ?a wdt:P31 ?c ; wdt:P625 ?coord . FILTER NOT EXISTS {{ ?a wdt:P576|wdt:P3999 [] }} OPTIONAL {{ ?a wdt:P17 ?country }}
           SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en,mul,fr,es,de,it,pt,ru,ja,zh,hi". }} }}''')
     except urllib.error.HTTPError:
         if len(batch) == 1:
@@ -63,7 +67,7 @@ def fetch(batch, classes, seen):
         point = re.match(r'Point\(([-\d.eE]+) ([-\d.eE]+)\)', b['coord']['value'])
         key = qid(b['a']['value'])
         name = b.get('aLabel', {}).get('value', key)
-        if not point or key in seen or re.fullmatch(r'Q\d+', name):
+        if not point or key in seen or key in CLOSED or re.fullmatch(r'Q\d+', name):
             continue
         # 3 decimals is about 100 m, plenty for a world map, and keeps the file small.
         seen[key] = [name, round(float(point[2]), 3), round(float(point[1]), 3), b.get('countryLabel', {}).get('value', ''), key, kind_of(classes.get(qid(b['c']['value']), ''))]
